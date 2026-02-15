@@ -1,0 +1,79 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap");
+
+@layer base {
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    @apply bg-claude-dark text-claude-text-primary font-sans;
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-claude-dark-border rounded-full;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-claude-mid-dark;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-claude-rust hover:bg-claude-rust-hover active:bg-claude-rust-dark
+           text-white font-medium rounded-lg px-4 py-2
+           transition-colors duration-150 ease-in-out
+           focus:outline-none focus:ring-2 focus:ring-claude-rust focus:ring-offset-2
+           focus:ring-offset-claude-dark disabled:opacity-40 disabled:cursor-not-allowed;
+  }
+
+  .btn-secondary {
+    @apply bg-claude-dark-card hover:bg-claude-dark-border
+           text-claude-text-primary border border-claude-dark-border
+           font-medium rounded-lg px-4 py-2
+           transition-colors duration-150 ease-in-out
+           focus:outline-none focus:ring-2 focus:ring-claude-mid focus:ring-offset-2
+           focus:ring-offset-claude-dark;
+  }
+
+  .input-base {
+    @apply bg-claude-dark-card border border-claude-dark-border rounded-lg
+           px-4 py-2.5 text-claude-text-primary placeholder-claude-text-secondary
+           focus:outline-none focus:ring-2 focus:ring-claude-rust focus:border-claude-rust
+           transition-all duration-150;
+  }
+
+  .card {
+    @apply bg-claude-dark-card border border-claude-dark-border rounded-xl p-5;
+  }
+}
+
+@layer utilities {
+  .animation-delay-200 {
+    animation-delay: 0.2s;
+  }
+  .animation-delay-400 {
+    animation-delay: 0.4s;
+  }
+}
